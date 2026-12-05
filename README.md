@@ -80,7 +80,7 @@ This is a beta, so reports really help. [Open an issue](../../issues/new) and in
 
 - your Windows version and phone model (iPhone or Android)
 - what you did and what happened
-- the log files from the `Logs` folder inside your backup folder (by default `C:ProgramDataPhoneSyncBackupogs`)
+- the log files from the `Logs` folder inside your backup folder (by default `C:\ProgramData\PhoneSyncBackup\Logs`)
 
 ## License
 
