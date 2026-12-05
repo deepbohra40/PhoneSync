@@ -35,20 +35,31 @@ No iTunes. No cloud account. Your files never leave your computer.
 ## Install
 
 1. Download `PhoneSync-win-x64-<version>.zip` and its `.sha256` file from [Releases](../../releases).
-2. **Check the download** (optional, but recommended). In PowerShell, run:
+2. Open **PowerShell as administrator** and go to the folder you downloaded to:
    ```powershell
+   cd "$env:USERPROFILE\Downloads"
    Get-FileHash .\PhoneSync-win-x64-<version>.zip -Algorithm SHA256
    ```
-   The hash should match the value in the `.sha256` file.
-3. Extract the **whole** ZIP into a folder.
-4. Open **PowerShell as administrator** in that folder and run:
+   The hash must match the `.sha256` file. If it doesn't, don't install.
+3. Extract the **whole** ZIP (right-click → **Extract All**), then go into the extracted folder:
+   ```powershell
+   cd .\PhoneSync-win-x64-<version>
+   ```
+4. Allow the downloaded setup script to run (run this line on its own first):
    ```powershell
    Unblock-File -LiteralPath .\Install-PhoneSync.ps1
+   ```
+5. Install:
+   ```powershell
    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Install-PhoneSync.ps1
    ```
-   To back up to another drive from the start, add `-BackupRoot "E:\PhoneBackup"` to the second command.
-5. Open **PhoneSync** from the Start menu as your normal user.
-6. Connect and unlock your phone. When the tray shows the device, click **Back up now**.
+   To back up to another drive, add `-BackupRoot "E:\PhoneBackup"`.
+6. Open **PhoneSync** from the Start menu as your normal user.
+7. Connect and unlock your phone. When the tray shows the device, click **Back up now**.
+
+**If setup fails:**
+- *"The argument … does not exist"*: PowerShell isn't in the extracted folder. Repeat the `cd` in step 3.
+- *"… is not digitally signed"*: step 4 hasn't run. Run it, then step 5 again.
 
 Backups go to `C:\ProgramData\PhoneSyncBackup` unless you choose another folder. You can change the folder per phone later under **Options → Choose folder…**.
 
@@ -62,7 +73,7 @@ Choose **Exit** from the PhoneSync tray menu. Then run the setup command from th
 
 ## Uninstall
 
-Exit the tray, then run the setup command with `-Uninstall`:
+Exit the tray, then run the setup command with `-Uninstall` from an extracted release folder (steps 2–4 above):
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Install-PhoneSync.ps1 -Uninstall
