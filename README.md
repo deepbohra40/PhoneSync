@@ -8,7 +8,7 @@ No iTunes. No cloud account. Your files never leave your computer.
 
 > ⚠️ **Public beta.** PhoneSync is still in testing. Keep the originals on your phone until you've checked a backup with **Verify backup**.
 
-**[⬇ Download the latest release](../../releases/latest)**
+**[⬇ Download the latest release](../../releases)**
 
 ---
 
@@ -34,7 +34,7 @@ No iTunes. No cloud account. Your files never leave your computer.
 
 ## Install
 
-1. Download `PhoneSync-win-x64-<version>.zip` and its `.sha256` file from [Releases](../../releases/latest).
+1. Download `PhoneSync-win-x64-<version>.zip` and its `.sha256` file from [Releases](../../releases).
 2. **Check the download** (optional, but recommended). In PowerShell, run:
    ```powershell
    Get-FileHash .\PhoneSync-win-x64-<version>.zip -Algorithm SHA256
@@ -80,7 +80,7 @@ This is a beta, so reports really help. [Open an issue](../../issues/new) and in
 
 - your Windows version and phone model (iPhone or Android)
 - what you did and what happened
-- the service log, if you can find it. Its location is the `Logpath` setting in `appsettings.json`, in the PhoneSync folder under `C:\Program Files\PhoneSync`.
+- the log files from the `Logs` folder inside your backup folder (by default `C:ProgramDataPhoneSyncBackupogs`)
 
 ## License
 
